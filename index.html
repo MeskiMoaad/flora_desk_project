@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk - Plant Nursery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#F5F8F1] text-[#1C2B21]">
+    <header id="main-header" class="bg-white border-b border-[#E3EBDD]">
+    <nav id="main-nav" class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <h1 id="logo" class="text-2xl font-bold text-[#315C3B]">
+            FloraDesk
+        </h1>
+
+        <ul id="nav-links" class="flex items-center gap-8 text-sm font-medium text-[#657568]">
+            <li><a href="#dashboard-section" class="hover:text-[#315C3B] transition">Dashboard</a></li>
+            <li><a href="#weather-section" class="hover:text-[#315C3B] transition">Weather</a></li>
+            <li><a href="#inventory-section" class="hover:text-[#315C3B] transition">Inventory</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main id="main-content" class="max-w-7xl mx-auto px-6 py-10 space-y-12">
+
+        <section id="dashboard-section">
+            <h2>Dashboard</h2>
+
+            <div id="kpi-container">
+                <article id="total-references">
+                    <h3>Total References</h3>
+                    <p id="references-value">0</p>
+                </article>
+
+                <article id="total-quantity">
+                    <h3>Total Quantity</h3>
+                    <p id="quantity-value">0</p>
+                </article>
+
+                <article id="inventory-value">
+                    <h3>Inventory Value</h3>
+                    <p id="value-amount">0 DH</p>
+                </article>
+            </div>
+        </section>
+        <section id="weather-section">
+            <h2>Farm Weather</h2>
+
+            <input
+                type="text"
+                id="city-input"
+                placeholder="Enter a city..."
+            >
+
+            <button id="search-city-btn">Search</button>
+
+            <div id="weather-container">
+                <p id="temperature">-- °C</p>
+                <p id="wind-speed">Wind: -- km/h</p>
+                <p id="precipitation">Rain: -- mm</p>
+                <p id="weather-advice"></p>
+            </div>
+        </section>
+
+        <section id="inventory-section">
+            <h2>Plant Inventory</h2>
+
+            <div id="inventory-controls">
+                <input
+                    type="search"
+                    id="search-input"
+                    placeholder="Search plants..."
+                >
+
+                <select id="category-filter">
+                    <option value="">All Categories</option>
+                    <option value="indoor">Indoor</option>
+                    <option value="aromatic">Aromatic</option>
+                    <option value="fruit">Fruit Trees</option>
+                    <option value="succulent">Succulents</option>
+                </select>
+
+                <select id="sort-filter">
+                    <option value="">Sort By</option>
+                    <option value="name-asc">Name A-Z</option>
+                    <option value="name-desc">Name Z-A</option>
+                    <option value="price-asc">Price Low-High</option>
+                    <option value="price-desc">Price High-Low</option>
+                    <option value="quantity">Quantity</option>
+                </select>
+
+                <button id="add-plant-btn">Add Plant</button>
+            </div>
+
+            <div id="plants-container">
+            </div>
+
+            <p id="empty-message" hidden>
+                No plants found.
+            </p>
+        </section>
+
+    </main>
+    <footer id="main-footer">
+        <p>&copy; 2026 FloraDesk. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
