@@ -15,14 +15,18 @@
 
  function displayTotal() {
     total.textContent = plantsData.length;
+    let val = 0;
+
+    for (let plant of plantsData)
+    {
+         val += plant.price * plant.quantity;
+    }
+    
     const quantityTotal = plantsData.reduce((acc, curr) => {
         return acc + curr.quantity;
     }, 0)
-    quantity.textContent  = quantityTotal; 
-    const valuePrice = plantsData.reduce((acc, curr)=> {
-        return acc + curr.price;
-    }, 0)    
-    price.textContent = valuePrice;
+    quantity.textContent  = quantityTotal;   
+    price.textContent = val;
 }
 
 function displayPlants(plantsData ) {
@@ -39,7 +43,6 @@ async function init() {
     await getData();
     displayPlants(plantsData);
     displayTotal();
-    
 }
 init();
 
@@ -75,5 +78,25 @@ searched.addEventListener("input", (e) => {
     })
       displayPlants(filterPlants)
 })
-const filterd = document.querySelector("#category-filter")
 
+// filter function
+const filtered = document.querySelector("#category-filter")
+function  filterCategory(plants, category)
+{
+     if (category === "") {
+        return plants;
+    }
+    return plants.filter((plant) => {
+       return  plant.category === category
+
+  })
+
+}
+
+filtered.addEventListener("change", (e) => {
+    const category = e.target.value;
+
+    const filteredPlants = filterCategory(plantsData, category);
+
+    displayPlants(filteredPlants);
+});
