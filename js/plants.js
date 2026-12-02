@@ -25,22 +25,25 @@
     price.textContent = valuePrice;
 }
 
-function displayPlants() {
+function displayPlants(plantsData ) {
+    container.innerHTML="";
+
     plantsData.forEach(plant => {
         const card = createPlant(plant);
         container.append(card);
+
     });
 }
 
 async function init() {
     await getData();
-    displayPlants();
+    displayPlants(plantsData);
     displayTotal();
     
 }
 init();
 
-
+//create the plant card
 function createPlant(plant)
 {
     const card = document.createElement("article");
@@ -58,6 +61,19 @@ function createPlant(plant)
         <p>Quantity: ${plant.quantity}</p>
 
         <p>${plant.price} DH</p>`;
-
         return card;
 };
+
+//search functionnality
+const searched = document.querySelector("#search-input")
+searched.addEventListener("input", (e) => {
+    const searchValue = e.target.value.toLowerCase()
+
+    const filterPlants = plantsData.filter((plant) =>{
+       return plant.name.toLowerCase().includes(searchValue)
+         
+    })
+      displayPlants(filterPlants)
+})
+const filterd = document.querySelector("#category-filter")
+
