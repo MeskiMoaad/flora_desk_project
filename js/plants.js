@@ -96,6 +96,15 @@ function sortPlants(plants, order) {
         return [...plants].sort((a, b) => b.price - a.price);
     }
 
+    if (order === "name-az") {
+        return [...plants].sort((a, b) => a.name.localeCompare(b.name));
+    }
+    if(order === "name-za")
+        return [...plants].sort((a, b)=> b.name.localeCompare(a.name));
+    
+    if(order === "quantity")
+        return [...plants].sort((a, b) => b.quantity - a.quantity)
+    
     return plants;
 }
 
@@ -111,7 +120,7 @@ function updatePlants() {
         return plant.name.toLowerCase().includes(searchValue);
     });
 
-    //filter by category
+    //filter by categorrry 
     result = filterCategory(result, category);
 
     // sorting by price
