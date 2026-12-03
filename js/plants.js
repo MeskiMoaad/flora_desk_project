@@ -67,36 +67,59 @@ function createPlant(plant)
         return card;
 };
 
-//search functionnality
-const searched = document.querySelector("#search-input")
-searched.addEventListener("input", (e) => {
-    const searchValue = e.target.value.toLowerCase()
+const searched = document.querySelector("#search-input");
 
-    const filterPlants = plantsData.filter((plant) =>{
-       return plant.name.toLowerCase().includes(searchValue)
-         
-    })
-      displayPlants(filterPlants)
-})
+const filtered = document.querySelector("#category-filter");
 
-// filter function
-const filtered = document.querySelector("#category-filter")
-function  filterCategory(plants, category)
-{
-     if (category === "") {
+const sorted = document.querySelector("#sort-filter");
+
+
+// filter plnts function
+function filterCategory(plants, category) {
+    if (category === "") {
         return plants;
     }
+
     return plants.filter((plant) => {
-       return  plant.category === category
-
-  })
-
+        return plant.category === category;
+    });
 }
 
-filtered.addEventListener("change", (e) => {
-    const category = e.target.value;
 
-    const filteredPlants = filterCategory(plantsData, category);
+// sort by price
+function sortPlants(plants, order) {
+    if (order === "price-low") {
+        return [...plants].sort((a, b) => a.price - b.price);
+    }
 
-    displayPlants(filteredPlants);
-});
+    if (order === "price-high") {
+        return [...plants].sort((a, b) => b.price - a.price);
+    }
+
+    return plants;
+}
+
+
+//  search &&filter && sort
+function updatePlants() {
+    const searchValue = searched.value.toLowerCase();
+    const category = filtered.value;
+    const order = sorted.value;
+
+    // search by name
+    let result = plantsData.filter((plant) => {
+        return plant.name.toLowerCase().includes(searchValue);
+    });
+
+    //filter by category
+    result = filterCategory(result, category);
+
+    // sorting by price
+    result = sortPlants(result, order);
+
+    displayPlants(result);
+}
+
+searched.addEventListener("input", updatePlants);
+filtered.addEventListener("change", updatePlants);
+sorted.addEventListener("change", updatePlants);
