@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -11,119 +10,83 @@
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body class="bg-[#F8FAF5] text-[#1C2B21]">
+<body class="bg-[#F6F7F4] text-[#1F2A22]">
 
-    <header id="header" class="bg-[#173B2B] text-white">
-        <nav id="nav"
-            class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <header id="header" class="bg-white border-b border-[#E2E6DD] sticky top-0 z-10">
+        <nav id="nav" class="container mx-auto px-6 py-4 flex items-center justify-between">
 
-            <a href="#dashboard-section" id="logo"
-                class="text-2xl font-bold text-[#B5E878]">
-
-
+            <a href="#dashboard-section" id="logo" class="text-2xl font-bold text-[#1F4D32]">
                 FloraDesk
             </a>
 
-            <ul id="nav-links" class="hidden md:flex items-center gap-8">
+            <ul id="nav-links" class="hidden md:flex items-center gap-10 text-[#4B5A4F]">
                 <li>
-                    <a href="#dashboard-section" class="hover:text-[#B5E878]">
-                        Home
-                    </a>
+                    <a href="#dashboard-section" class="hover:text-black">Home</a>
                 </li>
-
                 <li>
-                    <a href="#inventory-section" class="hover:text-[#B5E878]">
-                        Plants
-                    </a>
+                    <a href="#inventory-section" class="hover:text-black">Plants</a>
                 </li>
-
                 <li>
-                    <a href="#weather-section" class="hover:text-[#B5E878]">
-                        Weather
-                    </a>
+                    <a href="#weather-section" class="hover:text-black">Weather</a>
                 </li>
             </ul>
 
             <a href="#add-plant-btn"
-                class="bg-[#B5E878] text-[#173B2B] px-5 py-3 rounded-xl font-semibold hover:bg-[#A5D968]">
-                + Add Plant
+                class="bg-[#1F4D32] text-white px-5 py-2 rounded-full font-medium hover:bg-[#163B26]">
+                Add plant
             </a>
 
         </nav>
     </header>
 
-    <main id="main-content" class="max-w-7xl mx-auto px-6 py-8 space-y-12">
+    <main id="main-content" class="container mx-auto px-6 py-10 space-y-16">
 
-        <section id="hero-section"
-            class="rounded-2xl bg-[#E8F1DD] p-8 md:p-16">
+        <section id="hero-section" class="bg-[#1F4D32] text-white rounded-xl p-10 md:p-20">
 
-            <div class="max-w-2xl">
+            <h2 class="text-4xl md:text-6xl font-bold leading-tight">
+                Plants for your home, garden and balcony
+            </h2>
 
-                <span class="inline-block bg-[#D5E9BF] text-[#315C3B] px-4 py-2 rounded-full text-sm font-semibold">
-                    Welcome to FloraDesk
-                </span>
+            <p class="text-lg md:text-xl text-[#CFE0D3] mt-5">
+                Keep track of what is in stock and what needs watering.
+            </p>
 
-                <h2 class="text-4xl md:text-5xl font-bold mt-6 leading-tight">
-                    Grow a
-                    <span class="text-[#4D963F]">Greener</span>
-                    Tomorrow
-                </h2>
+            <a href="#inventory-section"
+                class="inline-block bg-white text-[#1F4D32] px-6 py-3 rounded-full font-medium mt-8 hover:bg-[#E8F0E9]">
+                Browse plants
+            </a>
 
-                <p class="text-lg text-[#657568] mt-4">
-                    Discover and manage your favorite plants with ease.
-                </p>
-
-            </div>
         </section>
 
         <section id="dashboard-section" class="space-y-6">
 
             <div>
                 <h2 class="text-3xl font-bold">Dashboard</h2>
-                <p class="text-[#657568] mt-2">
-                    Overview of your nursery inventory.
+                <p class="text-[#5F6E63] mt-2">
+                    Your nursery stock at a glance.
                 </p>
-            </div> 
+            </div>
 
             <div id="kpi-container"
-                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                class="grid grid-cols-1 sm:grid-cols-3 bg-white border border-[#E2E6DD] rounded-xl">
 
-                <article id="total-references"
-                    class="bg-white p-6 rounded-2xl border border-[#E3EBDD] shadow-sm">
-
-                    <h3 class="text-[#657568] font-medium">
-                        Total References
-                    </h3>
-
-                    <p id="references-value"
-                        class="text-3xl font-bold mt-3">
+                <article id="total-references" class="p-8 border-b sm:border-b-0 sm:border-r border-[#E2E6DD]">
+                    <h3 class="text-[#5F6E63]">Total References</h3>
+                    <p id="references-value" class="text-4xl font-bold mt-3">
                         0
                     </p>
                 </article>
 
-
-                <article id="total-quantity"
-                    class="bg-white p-6 rounded-2xl border border-[#E3EBDD] shadow-sm">
-
-                    <h3 class="text-[#657568] font-medium">
-                        Total Quantity
-                    </h3>
-
-                    <p id="quantity-value"
-                        class="text-3xl font-bold mt-3">
+                <article id="total-quantity" class="p-8 border-b sm:border-b-0 sm:border-r border-[#E2E6DD]">
+                    <h3 class="text-[#5F6E63]">Total Quantity</h3>
+                    <p id="quantity-value" class="text-4xl font-bold mt-3">
                         0
                     </p>
                 </article>
 
-                <article id="inventory-value"
-                    class="bg-white p-6 rounded-2xl border border-[#E3EBDD] shadow-sm">
-
-                    <h3 class="text-[#657568] font-medium">
-                        Inventory Value
-                    </h3>
-
-                    <p id="value-amount"
-                        class="text-3xl font-bold mt-3">
+                <article id="inventory-value" class="p-8">
+                    <h3 class="text-[#5F6E63]">Inventory Value</h3>
+                    <p id="price-value" class="text-4xl font-bold mt-3">
                         0 DH
                     </p>
                 </article>
@@ -131,65 +94,53 @@
             </div>
         </section>
 
-
-        <section id="weather-section"
-            class="bg-white p-6 md:p-8 rounded-2xl border border-[#E3EBDD] shadow-sm space-y-6">
+        <section id="weather-section" class="bg-white border border-[#E2E6DD] rounded-xl p-8 space-y-6">
 
             <div>
                 <h2 class="text-3xl font-bold">Farm Weather</h2>
-
-                <p class="text-[#657568] mt-2">
-                    Check the weather conditions in your city.
+                <p class="text-[#5F6E63] mt-2">
+                    Type a city to see today's weather before you water.
                 </p>
             </div>
 
             <div class="flex flex-col sm:flex-row gap-3">
 
-                <input type="text"
-                    id="city-input"
-                    placeholder="Enter a city..."
-                    class="flex-1 border border-[#DCE5D7] rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-[#7A9B76]">
+                <input type="text" id="city-input" placeholder="Enter a city..."
+                    class="flex-1 border border-[#D3D9CC] bg-[#F6F7F4] rounded-lg px-5 py-3 outline-none focus:border-[#1F4D32]">
 
                 <button id="search-city-btn"
-                    class="bg-[#315C3B] text-white px-6 py-3 rounded-xl font-semibold hover:bg-[#264B30]">
+                    class="bg-[#1F4D32] text-white px-8 py-3 rounded-lg font-medium hover:bg-[#163B26]">
                     Search
                 </button>
 
             </div>
 
+            <div id="weather-container" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
 
-            <div id="weather-container"
-                class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-
-                <article class="bg-[#F5F8F1] p-5 rounded-xl">
-                    <h3 class="text-[#657568]">Temperature</h3>
-
-                    <p id="temperature" class="text-2xl font-bold mt-2">
+                <article class="bg-[#F6F7F4] rounded-lg p-5">
+                    <h3 class="text-[#5F6E63]">Temperature</h3>
+                    <p id="temperature" class="text-3xl font-bold mt-2">
                         -- °C
                     </p>
                 </article>
 
-
-                <article class="bg-[#F5F8F1] p-5 rounded-xl">
-                    <h3 class="text-[#657568]">Wind Speed</h3>
-
-                    <p id="wind-speed" class="text-2xl font-bold mt-2">
+                <article class="bg-[#F6F7F4] rounded-lg p-5">
+                    <h3 class="text-[#5F6E63]">Wind Speed</h3>
+                    <p id="wind-speed" class="text-3xl font-bold mt-2">
                         -- km/h
                     </p>
                 </article>
 
-
-                <article class="bg-[#F5F8F1] p-6 rounded-xl">
-                    <h3 class="text-[#657568]">Precipitation</h3>
-
-                    <p id="precipitation" class="text-2xl font-bold mt-2">
+                <article class="bg-[#F6F7F4] rounded-lg p-5">
+                    <h3 class="text-[#5F6E63]">Precipitation</h3>
+                    <p id="precipitation" class="text-3xl font-bold mt-2">
                         -- mm
                     </p>
                 </article>
 
             </div>
 
-            <p id="weather-advice" class="text-[#315C3B] font-medium"></p>
+            <p id="weather-advice" class="text-[#1F4D32] font-medium"></p>
 
         </section>
 
@@ -197,36 +148,29 @@
 
             <div>
                 <h2 class="text-3xl font-bold">Plant Inventory</h2>
-
-                <p class="text-[#657568] mt-2">
-                    Discover and manage your plants.
+                <p class="text-[#5F6E63] mt-2">
+                    Search, filter and sort your plants.
                 </p>
             </div>
 
+            <div id="inventory-controls" class="flex flex-col md:flex-row gap-3">
 
-            <div id="inventory-controls"
-                class="flex flex-col md:flex-row gap-4">
-
-                <input type="search"
-                    id="search-input"
-                    placeholder="Search for plants..."
-                    class="flex-1 min-w-0 border border-[#DCE5D7] rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-[#7A9B76]">
-
+                <input type="search" id="search-input" placeholder="Search for plants..."
+                    class="flex-1 min-w-0 border border-[#D3D9CC] bg-white rounded-lg px-5 py-3 outline-none focus:border-[#1F4D32]">
 
                 <select id="category-filter"
-                    class="border border-[#DCE5D7] rounded-xl px-4 py-3 bg-white outline-none">
+                    class="border border-[#D3D9CC] rounded-lg px-5 py-3 bg-white outline-none">
 
                     <option value="">All Categories</option>
-                    <option value="Plante d'interieur">Indoor Plants</option>
+                    <option value="Plante d'intérieur">Indoor Plants</option>
                     <option value="Aromatique">Aromatic</option>
                     <option value="Arbre fruitier">Fruit Trees</option>
                     <option value="Succulente">Succulents</option>
 
                 </select>
 
-
                 <select id="sort-filter"
-                    class="border border-[#DCE5D7] rounded-xl px-4 py-3 bg-white outline-none">
+                    class="border border-[#D3D9CC] rounded-lg px-5 py-3 bg-white outline-none">
 
                     <option value="">Sort By</option>
                     <option value="name-az">Name A-Z</option>
@@ -237,56 +181,43 @@
 
                 </select>
 
-
                 <button id="add-plant-btn"
-                    class="bg-[#4D963F] text-white px-6 py-3 rounded-xl font-semibold hover:bg-[#3B7D31] whitespace-nowrap">
-
-                    + Add Plant
-
+                    class="bg-[#1F4D32] text-white px-8 py-3 rounded-lg font-medium hover:bg-[#163B26] whitespace-nowrap">
+                    Add plant
                 </button>
 
             </div>
 
-
-            <!-- Plants Container -->
+            <!-- plant container -->
             <div id="plants-container"
                 class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
 
-                <!-- i'll put cards plants here -->
 
             </div>
 
-
-            <p id="empty-message"
-                class="hidden text-center text-[#657568] py-10">
-
-                No plants found.
-
+            <p id="empty-message" class="hidden text-center text-[#5F6E63] py-10">
+                No plants found. Try another search or filter.
             </p>
 
         </section>
 
     </main>
 
+    <footer id="main-footer" class="bg-white border-t border-[#E2E6DD] mt-16">
 
-    <footer id="main-footer"
-        class="bg-[#173B2B] text-white mt-12">
+        <div class="container mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2">
 
-        <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <h2 class="text-lg font-bold text-[#1F4D32]">FloraDesk</h2>
 
-            <h2 class="text-xl font-bold text-[#B5E878]">
-                FloraDesk
-            </h2>
-
-            <p class="text-sm text-gray-300 text-center">
-                &copy; 2026 FloraDesk. All rights reserved.
+            <p class="text-sm text-[#5F6E63]">
+                &copy; 2026 FloraDesk
             </p>
 
         </div>
 
     </footer>
 
-    <script type="module" src="script.js"></script>
+    <script type="module" src="js/plants.js"></script>
 
 </body>
 </html>
