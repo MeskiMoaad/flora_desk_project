@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -185,8 +184,32 @@
                     class="bg-[#1F4D32] text-white px-8 py-3 rounded-lg font-medium hover:bg-[#163B26] whitespace-nowrap">
                     Add plant
                 </button>
-
             </div>
+            <form id="add-plant-form" class="hidden bg-white border border-[#E2E6DD] rounded-xl p-6 space-y-4">
+                
+                <h3 class="text-xl font-bold">Add a new plant</h3>
+                <input type="text" id="plant-name" placeholder="Plant name" required
+                class="w-full border rounded-lg px-4 py-3">
+                <select id="plant-category" required class="w-full border rounded-lg px-4 py-3">
+                    <option value="">Select category</option>
+                    <option value="Plante d'intérieur">Indoor Plants</option>
+                    <option value="Aromatique">Aromatic</option>
+                    <option value="Arbre fruitier">Fruit Trees</option>
+                    <option value="Succulente">Succulents</option>
+                </select>
+                
+                <input type="number" id="plant-price" placeholder="Price (DH)" min="0" required
+                class="w-full border rounded-lg px-4 py-3">
+                <input type="number" id="plant-quantity" placeholder="Quantity" min="0" required
+                class="w-full border rounded-lg px-4 py-3">
+                
+                <input type="url" id="plant-image" placeholder="Image URL" required
+                class="w-full border rounded-lg px-4 py-3">
+                
+                <button type="submit" class="bg-[#1F4D32] text-white px-6 py-3 rounded-lg">
+                    Save Plant
+                </button>
+                </form>
 
             <!-- plant container -->
             <div id="plants-container"
@@ -219,6 +242,6 @@
 
     <script type="module" src="js/plants.js"></script>
     <script type="module" src="js/weather.js"></script>
-
+    <script type="module" src ="js/crud.js"></script>
 </body>
 </html>
