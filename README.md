@@ -71,7 +71,6 @@ L'objectif est de remplacer une gestion manuelle sur papier par une interface si
 
 
 
-> Remarque : ajoute tes captures d'écran dans le dossier `assets/screenshots/` en utilisant les noms indiqués ci-dessus.
 
 ## 🚀 Instructions de lancement
 
