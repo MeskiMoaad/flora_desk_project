@@ -63,7 +63,18 @@ function createPlant(plant)
 
         <p>Quantity: ${plant.quantity}</p>
 
-        <p>${plant.price} DH</p>`;
+        <p>${plant.price} DH</p>
+        
+            <button id="modify-plnt"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-md ">
+            Modify
+        </button>
+
+        <button id="remove-plnt"
+            class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md ">
+            Remove
+        </button>
+    </div>`;
         return card;
 };
 
