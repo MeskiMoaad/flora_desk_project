@@ -85,7 +85,6 @@ function filterCategory(plants, category) {
     });
 }
 
-
 // sort by price
 function sortPlants(plants, order) {
     if (order === "price-low") {
@@ -101,7 +100,7 @@ function sortPlants(plants, order) {
     }
     if(order === "name-za")
         return [...plants].sort((a, b)=> b.name.localeCompare(a.name));
-    
+
     if(order === "quantity")
         return [...plants].sort((a, b) => b.quantity - a.quantity)
     
@@ -132,3 +131,4 @@ function updatePlants() {
 searched.addEventListener("input", updatePlants);
 filtered.addEventListener("change", updatePlants);
 sorted.addEventListener("change", updatePlants);
+export {plantsData, displayPlants, displayTotal, updatePlants}
