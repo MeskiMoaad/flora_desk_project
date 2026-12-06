@@ -56,8 +56,11 @@ L'objectif est de remplacer une gestion manuelle sur papier par une interface si
 | Open-Meteo API          | Données météorologiques                  |
 | Git & GitHub            | Versionnement et gestion du code         |
 | VS Code                 | Environnement de développement           |
-
 ## 📸 Captures d'écran
+
+![FloraDesk Dashboard](./images/floraDesk_13.png)
+
+![FloraDesk Inventory](./images/inventory_37.png)
 
 ### Tableau de bord
 
