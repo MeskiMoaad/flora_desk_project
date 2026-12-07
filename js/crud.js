@@ -16,20 +16,21 @@ let editId = null;
 
 // add a plant
 addButton.addEventListener("click", () => {
-    edit = false;
-    editId = null;
+   // edit = false;
+   // editId = null;
 
     form.reset();
     form.classList.remove("hidden");
 });
 
-// add or remove 
+// add or modify
 form.addEventListener("submit", (e) => {
     e.preventDefault();
 
     const newPlant = {
         id: edit ? editId : crypto.randomUUID(),
         name: document.querySelector("#plant-name").value,
+        scientificName: document.querySelector("#plant-scientificName").value,
         category: document.querySelector("#plant-category").value,
         price: Number(document.querySelector("#plant-price").value),
         quantity: Number(document.querySelector("#plant-quantity").value),
@@ -60,22 +61,23 @@ form.addEventListener("submit", (e) => {
 
 // remove and modify planst
 container.addEventListener("click", (e) => {
+    const confirmation = confirm("Are you sure !");
 
     const card = e.target.closest("article");
 
-    if (!card) return;
+    if (!card ) return;
 
     const id = card.dataset.id;
 
     // remove
     if (e.target.classList.contains("remove-plnt")) {
-
+        if(confirmation) {
         removePlant(id);
 
         displayPlants(plantsData);
         displayTotal(plantsData);
         updatePlants();
-    }
+    }}
 
     // modify
     if (e.target.classList.contains("modify-plnt")) {
@@ -96,8 +98,3 @@ container.addEventListener("click", (e) => {
         document.querySelector("#plant-image").value = plant.image;
     }
 });
-
-
-
-
-
