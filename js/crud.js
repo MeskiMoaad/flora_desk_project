@@ -16,15 +16,21 @@ let editId = null;
 
 // add a plant
 addButton.addEventListener("click", () => {
+    confirm("Are you sure !")
    // edit = false;
    // editId = null;
 
     form.reset();
     form.classList.remove("hidden");
 });
+ const regexName = /^[a-zA-ZÀ-ÿ\s'-]+$/;
+ const regexSCName = /^[a-zA-ZÀ-ÿ\s'-]{2,50}$/;
+ const regexQuantity = /^[1-9]\d*$/
+ const regexPrice = /^\d+(\.\d{1,2})?$/
 
 // add or modify
 form.addEventListener("submit", (e) => {
+   
     e.preventDefault();
 
     const newPlant = {
@@ -36,6 +42,25 @@ form.addEventListener("submit", (e) => {
         quantity: Number(document.querySelector("#plant-quantity").value),
         image: document.querySelector("#plant-image").value
     };
+     if(!regexName.test(name)) {
+        alert("This Name is not valid !")
+        return;
+    }
+    if(!regexSCName.test(scientificName))
+    {
+        alert("This Scientific Name is not valid")
+        return;
+    }
+    if (!regexPrice.test(price))
+    {
+        alert("This Price is not valid")
+        return;
+    }
+    if(!regexQuantity.test(quantity))
+    {
+        alert("This is qunatity is not valid")
+        return;
+    }
 
     if (edit) {
         const index = plantsData.findIndex(plant => plant.id === editId);
@@ -59,11 +84,12 @@ form.addEventListener("submit", (e) => {
     editId = null;
 });
 
+
+
 // remove and modify planst
 container.addEventListener("click", (e) => {
-    const confirmation = confirm("Are you sure !");
-
     const card = e.target.closest("article");
+
 
     if (!card ) return;
 
@@ -71,13 +97,13 @@ container.addEventListener("click", (e) => {
 
     // remove
     if (e.target.classList.contains("remove-plnt")) {
-        if(confirmation) {
+      
         removePlant(id);
 
         displayPlants(plantsData);
         displayTotal(plantsData);
         updatePlants();
-    }}
+    }
 
     // modify
     if (e.target.classList.contains("modify-plnt")) {
@@ -92,6 +118,7 @@ container.addEventListener("click", (e) => {
         form.classList.remove("hidden");
 
         document.querySelector("#plant-name").value = plant.name;
+        document.querySelector("#plant-scientificName").value = plant.scientificName;
         document.querySelector("#plant-category").value = plant.category;
         document.querySelector("#plant-price").value = plant.price;
         document.querySelector("#plant-quantity").value = plant.quantity;
