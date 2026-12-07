@@ -51,26 +51,22 @@ async function getWeather(city) {
 function tips(temp, wind, precip)
 {
     const tips = document.querySelector("#tips-id")
-    if(temp <= 2)
-    {
-        tips.textContent = "Risque de gel : protéger les plantes fragiles.";
-    }
-    else if(temp >= 35)
-    {
-        tips.textContent = "Forte chaleur : surveiller l'hydratation des plantes.";
-    }
-    else if(wind >= 40)
-    {
-        tips.textContent = "Vent fort : mettre les plantes fragiles à l'abri.";
-    }
-    else if(precip > 0)
-    {
-        tips.textContent = "Risque de pluie : réduire l'arrosage extérieur.";
-    }
-    else
-        tips.textContent = "Conditions normales : maintenir l'arrosage habituel.";
+  if (temp <= 2) {
+    tips.textContent = "Very cold: protect your plants.";
 }
-
+else if (temp >= 35) {
+    tips.textContent = "Very hot: water your plants more often if needed.";
+}
+else if (wind >= 40) {
+    tips.textContent = "Strong wind: move plants to a safe place.";
+}
+else if (precip > 0) {
+    tips.textContent = "Rain: reduce watering.";
+}
+else {
+    tips.textContent = "Normal weather: keep your usual watering routine.";
+}
+}
 const cityInput = document.querySelector("#city-input");
 const searchButton = document.querySelector("#search-city-btn");
 
