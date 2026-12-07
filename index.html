@@ -40,22 +40,26 @@
 
     <main id="main-content" class="container mx-auto px-6 py-10 space-y-16">
 
-        <section id="hero-section" class="bg-[#1F4D32] text-white rounded-xl p-10 md:p-20">
+<section id="hero-section" class="bg-[#1F4D32] text-white rounded-lg p-8 md:p-12">
 
-            <h2 class="text-4xl md:text-6xl font-bold leading-tight">
-                Plants for your home, garden and balcony
-            </h2>
+    <p class="text-[#B5E878] text-sm font-medium mb-3">
+        WELCOME TO FLORADESK
+    </p>
 
-            <p class="text-lg md:text-xl text-[#CFE0D3] mt-5">
-                Keep track of what is in stock and what needs watering.
-            </p>
+    <h2 class="text-3xl md:text-5xl font-bold leading-tight">
+        Bring more <span class="text-[#B5E878]">green</span> into your life.
+    </h2>
 
-            <a href="#inventory-section"
-                class="inline-block bg-white text-[#1F4D32] px-6 py-3 rounded-full font-medium mt-8 hover:bg-[#E8F0E9]">
-                Browse plants
-            </a>
+    <p class="text-[#CFE0D3] mt-4">
+        Manage your plants, monitor your stock and stay updated with the weather.
+    </p>
 
-        </section>
+    <a href="#inventory-section"
+        class="inline-block bg-white text-[#1F4D32] px-6 py-2.5 rounded-full font-medium mt-6 hover:bg-[#B5E878] transition">
+        Browse plants →
+    </a>
+
+</section>
 
         <section id="dashboard-section" class="space-y-6">
 
@@ -136,7 +140,13 @@
                         -- mm
                     </p>
                 </article>
-
+                <div class="mt-3 rounded-lg bg-green-50 p-3">
+    <p class="text-sm font-semibold text-green-800">
+        💧 Conseil d'arrosage
+    </p>
+    <p id="tips-id"class="text-sm text-gray-600">
+    </p>
+</div>
             </div>
 
             <p id="weather-advice" class="text-[#1F4D32] font-medium"></p>
@@ -190,6 +200,9 @@
                 <h3 class="text-xl font-bold">Add a new plant</h3>
                 <input type="text" id="plant-name" placeholder="Plant name" required
                 class="w-full border rounded-lg px-4 py-3">
+                 <input type="text" id="plant-scientificName" placeholder="Plant Scientific Name" required
+                class="w-full border rounded-lg px-4 py-3">
+
                 <select id="plant-category" required class="w-full border rounded-lg px-4 py-3">
                     <option value="">Select category</option>
                     <option value="Plante d'intérieur">Indoor Plants</option>
@@ -244,4 +257,3 @@
     <script type="module" src ="js/crud.js"></script>
 </body>
 </html>
-
