@@ -52,26 +52,24 @@ function createPlant(plant)
     const card = document.createElement("article");
 
     card.className = "bg-white p-4 rounded-2xl shadow-sm border";
+    card.dataset.id = plant.id;
 
     card.innerHTML= `<h3>${plant.name}</h3>
     
     <img src="${plant.image}" alt="${plant.name}"
 
    class="w-full h-48 object-cover ">
+   <p>${plant.scientificName}</p>
 
      <p>${plant.category}</p>
 
         <p>Quantity: ${plant.quantity}</p>
 
         <p>${plant.price} DH</p>
-        
-            <button id="modify-plnt"
-            class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-md ">
+            <button class=" modify-plnt bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-md ">
             Modify
         </button>
-
-        <button id="remove-plnt"
-            class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md ">
+           <button class="remove-plnt bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md ">
             Remove
         </button>
     </div>`;
@@ -119,7 +117,7 @@ function sortPlants(plants, order) {
 }
 
 
-//  search &&filter && sort
+//  search && filter && sort
 function updatePlants() {
     const searchValue = searched.value.toLowerCase();
     const category = filtered.value;
@@ -139,7 +137,14 @@ function updatePlants() {
     displayPlants(result);
 }
 
+function removePlant(id) {
+    const index = plantsData.findIndex(plant => plant.id === id);
+
+    if (index !== -1) {
+        plantsData.splice(index, 1);
+    }
+}
 searched.addEventListener("input", updatePlants);
 filtered.addEventListener("change", updatePlants);
 sorted.addEventListener("change", updatePlants);
-export {plantsData, displayPlants, displayTotal, updatePlants}
+export {plantsData, displayPlants, displayTotal, updatePlants, removePlant}
