@@ -10,20 +10,32 @@ import {
 const addButton = document.querySelector("#add-plant-btn");
 const form = document.querySelector("#add-plant-form");
 const container = document.querySelector("#plants-container");
+const cancelButton = document.querySelector("#cancel-btn")
 
 let edit = false;
 let editId = null;
 
 // add a plant
 addButton.addEventListener("click", () => {
-    confirm("Are you sure !")
-   // edit = false;
-   // editId = null;
+
+    
+    edit = false;
+    editId = null;
 
     form.reset();
     form.classList.remove("hidden");
 });
- const regexName = /^[a-zA-ZÀ-ÿ\s'-]+$/;
+
+
+cancelButton.addEventListener("click", () => {
+
+    form.reset();
+    form.classList.add("hidden");
+
+    edit = false;
+    editId = null;
+});
+ const regexName = /^[a-zA-ZÀ-ÿ\s'-]{2,}$/;
  const regexSCName = /^[a-zA-ZÀ-ÿ\s'-]{2,50}$/;
  const regexQuantity = /^[1-9]\d*$/
  const regexPrice = /^\d+(\.\d{1,2})?$/
@@ -41,22 +53,25 @@ form.addEventListener("submit", (e) => {
         price: Number(document.querySelector("#plant-price").value),
         quantity: Number(document.querySelector("#plant-quantity").value),
         image: document.querySelector("#plant-image").value
+
+
     };
-     if(!regexName.test(name)) {
+     if(!regexName.test(newPlant.name)) {
         alert("This Name is not valid !")
+
         return;
     }
-    if(!regexSCName.test(scientificName))
+    if(!regexSCName.test(newPlant.scientificName))
     {
         alert("This Scientific Name is not valid")
         return;
     }
-    if (!regexPrice.test(price))
+    if (!regexPrice.test(newPlant.price))
     {
         alert("This Price is not valid")
         return;
     }
-    if(!regexQuantity.test(quantity))
+    if(!regexQuantity.test(newPlant.quantity))
     {
         alert("This is qunatity is not valid")
         return;
@@ -70,8 +85,10 @@ form.addEventListener("submit", (e) => {
         }
 
     } else {
+
         plantsData.push(newPlant);
     }
+ 
 
     displayPlants(plantsData);
     displayTotal(plantsData);
@@ -85,9 +102,9 @@ form.addEventListener("submit", (e) => {
 });
 
 
-
 // remove and modify planst
 container.addEventListener("click", (e) => {
+  
     const card = e.target.closest("article");
 
 
@@ -97,6 +114,9 @@ container.addEventListener("click", (e) => {
 
     // remove
     if (e.target.classList.contains("remove-plnt")) {
+        const confirmed = confirm("Are you sure you want to do this")
+        if (!confirmed)
+            return;
       
         removePlant(id);
 
