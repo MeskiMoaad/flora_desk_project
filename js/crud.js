@@ -39,6 +39,8 @@ cancelButton.addEventListener("click", () => {
  const regexSCName = /^[a-zA-ZÀ-ÿ\s'-]{2,50}$/;
  const regexQuantity = /^[1-9]\d*$/
  const regexPrice = /^\d+(\.\d{1,2})?$/
+ const regexWatering = /^[a-zA-ZÀ-ÿ\s'-]{2,50}$/;
+ const regexExposition = /^[a-zA-ZÀ-ÿ\s'-]{2,50}$/;
 
 // add or modify
 form.addEventListener("submit", (e) => {
@@ -52,7 +54,9 @@ form.addEventListener("submit", (e) => {
         category: document.querySelector("#plant-category").value,
         price: Number(document.querySelector("#plant-price").value),
         quantity: Number(document.querySelector("#plant-quantity").value),
-        image: document.querySelector("#plant-image").value
+        image: document.querySelector("#plant-image").value  ,
+        watering: document.querySelector("#plant-watering").value,
+        exposition: document.querySelector("#plant-exposition").value
 
 
     };
@@ -65,6 +69,14 @@ form.addEventListener("submit", (e) => {
     {
         alert("This Scientific Name is not valid")
         return;
+    }
+    if (!regexWatering.test(newPlant.watering)) {
+    alert("Invalid watering!");
+    return;
+    }
+    if (!regexExposition.test(newPlant.exposition)) {
+    alert("Invalid exposition!");
+    return;
     }
     if (!regexPrice.test(newPlant.price))
     {
@@ -143,5 +155,7 @@ container.addEventListener("click", (e) => {
         document.querySelector("#plant-price").value = plant.price;
         document.querySelector("#plant-quantity").value = plant.quantity;
         document.querySelector("#plant-image").value = plant.image;
-    }
+        document.querySelector("#plant-watering").value = plant.watering;
+        document.querySelector("#plant-exposition").value = plant.exposition
+}
 });
